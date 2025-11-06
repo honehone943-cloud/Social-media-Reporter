@@ -1,207 +1,472 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[codz]
-*$py.class
+#!/usr/bin/env python3
+"""
+Enhanced Social Media Abuse Reporter
+Branded for ToMmY - Supports Telegram, TikTok, and Facebook
 
-# C extensions
-*.so
+Educational Tool - Demonstrates reporting processes
+"""
 
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
+import json
+import smtplib
+import time
+from email.message import EmailMessage
+from typing import List, Dict 
+import hashlib 
+import os 
+import random
+from getpass import getpass
 
-# PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
+# Custom branding for ToMmY
+banner = """
+████████╗ ██████╗ ███╗   ███╗███╗   ███╗██╗   ██╗
+╚══██╔══╝██╔═══██╗████╗ ████║████╗ ████║╚██╗ ██╔╝
+   ██║   ██║   ██║██╔████╔██║██╔████╔██║ ╚████╔╝ 
+   ██║   ██║   ██║██║╚██╔╝██║██║╚██╔╝██║  ╚██╔╝  
+   ██║   ╚██████╔╝██║ ╚═╝ ██║██║ ╚═╝ ██║   ██║   
+   ╚═╝    ╚═════╝ ╚═╝     ╚═╝╚═╝     ╚═╝   ╚═╝   
+"""
 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
+# Color definitions using ANSI escape codes
+class Colors:
+    BLUE = '\033[94m'
+    RED = '\033[91m'
+    YELLOW = '\033[93m'
+    GREEN = '\033[92m'
+    CYAN = '\033[96m'
+    MAGENTA = '\033[95m'
+    RESET = '\033[0m'
 
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.nox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py.cover
-.hypothesis/
-.pytest_cache/
-cover/
+b = Colors.BLUE
+r = Colors.RED 
+y = Colors.YELLOW 
+g = Colors.GREEN
+c = Colors.CYAN
+m = Colors.MAGENTA
 
-# Translations
-*.mo
-*.pot
+# Platform-specific reporting addresses
+platform_recipients = {
+    "telegram": [
+        "abuse@telegram.org",
+        "security@telegram.org",
+        "privacy@telegram.org",
+        "Spam@telegram.org",
+        "legal@telegram.org",
+        "stopca@telegram.org",
+        "dmca@telegram.org",
+        "support@telegram.org"
+    ],
+    "tiktok": [
+        "legal@tiktok.com",
+        "info@tiktok.com"
+    ],
+    "facebook": [
+        "phish@fb.com"
+    ]
+}
 
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
+Sub = "Violence Report"
 
-# Flask stuff:
-instance/
-.webassets-cache
+# Simulated app password generation (educational only)
+def generate_app_password():
+    """Simulate app password generation for educational purposes"""
+    print(f"{y}\n\t--- App Password Generator (Educational) ---\n{y}")
+    print(f"{r}⚠️  IMPORTANT: Real app passwords must be created manually in Google Account settings")
+    print(f"{y}This simulation shows what the process looks like:\n{y}")
+    
+    steps = [
+        "1. Enable 2-Factor Authentication in Google Account",
+        "2. Go to Security > App passwords",
+        "3. Select app: 'Mail'",
+        "4. Select device: 'Custom' and name it 'Reporter'",
+        "5. Click 'Generate'",
+        "6. Copy the 16-character password"
+    ]
+    
+    for step in steps:
+        print(f"{g}{step}{g}")
+        time.sleep(0.5)
+    
+    # Generate a simulated app password
+    chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+    app_pass = ''.join(random.choices(chars, k=16))
+    
+    formatted_pass = ' '.join([app_pass[i:i+4] for i in range(0, len(app_pass), 4)])
+    print(f"\n{y}Generated (simulated) app password: {g}{formatted_pass}{y}")
+    print(f"{r}⛔ Never share real app passwords! This is for educational purposes only.{r}")
+    
+    return app_pass
 
-# Scrapy stuff:
-.scrapy
+def check():
+    """Authentication check"""
+    pass_ = "@ToMmY2617"
+    pass_ = "2013"
+    enc = hashlib.sha256(pass_.encode()).hexdigest()
+    os.system("clear")
+    print(r, banner)
+    return enc
 
-# Sphinx documentation
-docs/_build/
+def ppp():
+    """Main authentication and startup"""
+    auth_hash = check()
+    print(y+"\n\tSocial Reporter [ Educational Use Only ]\n")
+    rw = getpass("Enter Access Code: ")
+    if hashlib.sha256(rw.encode()).hexdigest() == auth_hash:
+        print(b+"\n.......Initializing.......\n")
+        time.sleep(1)
+        os.system("clear")
+        work()
+    else:
+        print(r+" ! Incorrect Code ! ")
+        exit()
 
-# PyBuilder
-.pybuilder/
-target/
+def work():
+    """Main menu"""
+    print(r, banner)
+    
+    sw = {
+        "1": "Lookup created emails",
+        "2": "Create Email file",
+        "3": "Report with Telegram",
+        "4": "Report with TikTok",
+        "5": "Report with Facebook",
+        "6": "Generate App Password Demo",
+        "0": "EXIT",
+    }
+        
+    for key, value in sw.items():
+        print(f"\t[{key}] : {value}")
+    
+    cc = input(r+"\nEnter option: ")
+    
+    if cc == "1":
+        email_lookup()
+    elif cc == "2":
+        create_email()
+    elif cc == "3":
+        report_telegram()
+    elif cc == "4":
+        report_tiktok()
+    elif cc == "5":
+        report_facebook()
+    elif cc == "6":
+        generate_app_password()
+        go_back = input(y+"\nPress Enter to return to menu...")
+        work()
+    elif cc == "0":
+        os.system("clear")
+        exit("\tBye Bye\n")
+    else:
+        print(y+"\n\tInvalid Option\n")
+        time.sleep(1)
+        work()
 
-# Jupyter Notebook
-.ipynb_checkpoints
+def email_lookup():
+    """View saved email accounts"""
+    try:
+        with open("mail.json", "r", encoding="utf-8") as f:
+            print(g+"\n\t--- Saved Email Accounts ---\n"+g)
+            count = 0
+            for line in f:
+                s = line.strip()
+                if not s:
+                    continue
+                try:
+                    data = json.loads(s)
+                    # Mask password for security
+                    masked_pass = "*" * (len(data["password"]) - 4) + data["password"][-4:]
+                    print(y+f"Email : {data['email']} | Password : {masked_pass}\n")
+                    count += 1
+                except json.JSONDecodeError as e:
+                    print("JSON Error:", e)
+            
+            if count == 0:
+                print(y+"No email accounts found."+y)
+                    
+    except FileNotFoundError:
+        print(y+"No mail.json file found."+y)
+    except Exception as e:
+        print(r+f"Error: {e}"+r)
+    
+    C = input(y+"\nReturn to menu? (y/n) : "+y)
+    if C.lower() == "y":
+        os.system("clear")
+        work()
+    else:
+        os.system("clear")
+        exit()
 
-# IPython
-profile_default/
-ipython_config.py
+def create_email():
+    """Add new email account"""
+    print(y+"\n\t--- Add Email Account ---\n")
+    email = input(r+"Enter Email (@gmail.com only): ")
+    
+    if not email.endswith("@gmail.com"):
+        print(y+"\tOnly Gmail accounts supported\n")
+        create_email()
+        return
+    
+    # For educational purposes, show app password guidance
+    print(y+"\nNote: You need a Gmail App Password (16 characters)")
+    print("This tool simulates the format but you must create real ones manually")
+    
+    apppw = getpass(r+"Enter App Password (16 chars): ").strip()
+    
+    if len(apppw.replace(" ", "")) != 16:
+        print(y+"\nPassword must be exactly 16 characters without spaces\n")
+        retry = input("Try again? (y/n): ")
+        if retry.lower() == "y":
+            create_email()
+        else:
+            work()
+        return
+    
+    # Remove spaces if present
+    apppw = apppw.replace(" ", "")
+    
+    file = "mail.json"
+    entry = {"email": email, "password": apppw}
+    
+    try:
+        with open(file, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        print(g+f"\n\t[✓] Email saved to {file}\n"+g)
+    except Exception as e:
+        print(r+f"\nError saving email: {e}\n"+r)
+    
+    cho = input("Add another email? (y/n) : ")
+    if cho.lower() == "y":
+        create_email()
+    else:
+        os.system("clear")
+        work()
 
-# pyenv
-#   For a library or package, you might want to ignore these files since the code is
-#   intended to run in multiple environments; otherwise, check them in:
-# .python-version
+def create_email_message(sender: str, recipient: str, body: str):
+    """Create email message"""
+    msg = EmailMessage()
+    msg["From"] = sender
+    msg["To"] = recipient
+    msg["Subject"] = Sub
+    msg.set_content(body)
+    return msg
 
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-#Pipfile.lock
+def report_telegram():
+    """Send Telegram abuse reports"""
+    username = input(y+"Enter Telegram URL (https://t.me/...) : "+y)
+    
+    if "https://t.me/" not in username:
+        print(y+"\nPlease use full Telegram URL format\n")
+        report_telegram()
+        return
+    
+    print(y+"\n\t[ Starting Telegram Reports ]\n")
+    status_info = {
+        "---Status": "Active [✓]---",
+        "---Delay": " [ 5s ]--- ",
+        "---Success Rate": "[ Variable ]---",
+        "---Timeout": " [ 15s ]---",
+        "---For Educational Use": "[ ToMmY ]---"
+    }
+    
+    for key, value in status_info.items():
+        print(f"\t{key} : {value}\n")
+    
+    try:
+        with open("mail.json", "r", encoding="utf-8") as f:
+            emails = [json.loads(line) for line in f if line.strip()]
+    except FileNotFoundError:
+        print(r+"No email accounts found. Add accounts first."+r)
+        return
+    except Exception as e:
+        print(r+f"Error reading email accounts: {e}"+r)
+        return
+    
+    # Load message templates
+    try:
+        with open("telegram_messages.txt", "r") as f:
+            messages = [line.strip() for line in f if line.strip()]
+    except FileNotFoundError:
+        messages = [
+            "This Telegram account is sharing harmful content violating terms of service.",
+            "This channel is distributing copyrighted material without permission.",
+            "This user is engaged in harassment and bullying behavior."
+            "The account is sending direct threats and violent messages."
+            "This account has been posting and sending messages that threaten to harm others physically. The threats appear serious and could lead to real-world violence. Please review urgently."
+            "The channel contains violent videos and real-life assault footage."
+            "Sharing disturbing, bloody, and violent images."
+            "This user is selling illegal child sexual abuse material. Please take immediate action."
+            "This channel promotes and sells explicit content involving minors — this is a criminal act."
+            
+        ]
+        with open("telegram_messages.txt", "w") as f:
+            for msg in messages:
+                f.write(f"{msg}\n")
+        print(g+"Created default telegram_messages.txt"+g)
+    
+    reports_sent = 0
+    for idx, account in enumerate(emails, start=1):
+        e = account["email"]
+        p = account["password"]
+        
+        print(f"[{idx}/{len(emails)}] [✓] From {e}")
+        try:
+            with smtplib.SMTP("smtp.gmail.com", 587) as smtp:
+                smtp.starttls()
+                smtp.login(e, p)
+                
+                for r_idx, recipient in enumerate(platform_recipients["telegram"], start=1):
+                    body = random.choice(messages).replace("{username}", username)
+                    msg = create_email_message(e, recipient, body)
+                    smtp.send_message(msg)
+                    print(f"  [{r_idx}/{len(platform_recipients['telegram'])}] -> Sent to {recipient}")
+                    reports_sent += 1
+                    time.sleep(5)  # Delay to avoid rate limiting
+                    
+        except smtplib.SMTPAuthenticationError:
+            print(r+f"  Authentication failed for {e}"+r)
+        except Exception as e:
+            print(r+f"  Error with {e}: {e}"+r)
+    
+    print(g+f"\nCompleted! Sent {reports_sent} reports.\n"+g)
+    input("Press Enter to return to menu...")
+    work()
 
-# UV
-#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#uv.lock
+def report_tiktok():
+    """Send TikTok abuse reports"""
+    username = input(y+"Enter TikTok URL or @username : "+y)
+    
+    print(y+"\n\t[ Starting TikTok Reports ]\n")
+    status_info = {
+        "---Status": "Active [✓]---",
+        "---Delay": " [ 5s ]--- ",
+        "---Success Rate": "[ Variable ]---",
+        "---Timeout": " [ 15s ]---",
+        "---For Educational Use": "[ ToMmY ]---"
+    }
+    
+    for key, value in status_info.items():
+        print(f"\t{key} : {value}\n")
+    
+    try:
+        with open("mail.json", "r", encoding="utf-8") as f:
+            emails = [json.loads(line) for line in f if line.strip()]
+    except FileNotFoundError:
+        print(r+"No email accounts found. Add accounts first."+r)
+        return
+    except Exception as e:
+        print(r+f"Error reading email accounts: {e}"+r)
+        return
+    
+    # Load message templates
+    try:
+        with open("tiktok_messages.txt", "r") as f:
+            messages = [line.strip() for line in f if line.strip()]
+    except FileNotFoundError:
+        messages = [
+            "This TikTok account is violating community guidelines.",
+            "This user is impersonating others and deceiving viewers.",
+            "This content promotes illegal activities."
+        ]
+        with open("tiktok_messages.txt", "w") as f:
+            for msg in messages:
+                f.write(f"{msg}\n")
+        print(g+"Created default tiktok_messages.txt"+g)
+    
+    reports_sent = 0
+    for idx, account in enumerate(emails, start=1):
+        e = account["email"]
+        p = account["password"]
+        
+        print(f"[{idx}/{len(emails)}] [✓] From {e}")
+        try:
+            with smtplib.SMTP("smtp.gmail.com", 587) as smtp:
+                smtp.starttls()
+                smtp.login(e, p)
+                
+                for r_idx, recipient in enumerate(platform_recipients["tiktok"], start=1):
+                    body = random.choice(messages).replace("{username}", username)
+                    msg = create_email_message(e, recipient, body)
+                    smtp.send_message(msg)
+                    print(f"  [{r_idx}/{len(platform_recipients['tiktok'])}] -> Sent to {recipient}")
+                    reports_sent += 1
+                    time.sleep(5)  # Delay to avoid rate limiting
+                    
+        except smtplib.SMTPAuthenticationError:
+            print(r+f"  Authentication failed for {e}"+r)
+        except Exception as e:
+            print(r+f"  Error with {e}: {e}"+r)
+    
+    print(g+f"\nCompleted! Sent {reports_sent} reports.\n"+g)
+    input("Press Enter to return to menu...")
+    work()
 
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-#poetry.lock
-#poetry.toml
+def report_facebook():
+    """Send Facebook abuse reports"""
+    username = input(y+"Enter Facebook URL : "+y)
+    
+    print(y+"\n\t[ Starting Facebook Reports ]\n")
+    status_info = {
+        "---Status": "Active [✓]---",
+        "---Delay": " [ 5s ]--- ",
+        "---Success Rate": "[ Variable ]---",
+        "---Timeout": " [ 15s ]---",
+        "---For Educational Use": "[ ToMmY ]---"
+    }
+    
+    for key, value in status_info.items():
+        print(f"\t{key} : {value}\n")
+    
+    try:
+        with open("mail.json", "r", encoding="utf-8") as f:
+            emails = [json.loads(line) for line in f if line.strip()]
+    except FileNotFoundError:
+        print(r+"No email accounts found. Add accounts first."+r)
+        return
+    except Exception as e:
+        print(r+f"Error reading email accounts: {e}"+r)
+        return
+    
+    # Load message templates
+    try:
+        with open("facebook_messages.txt", "r") as f:
+            messages = [line.strip() for line in f if line.strip()]
+    except FileNotFoundError:
+        messages = [
+            "This Facebook page is sharing phishing content.",
+            "This profile is involved in inauthentic behavior.",
+            "This page is distributing malware."
+        ]
+        with open("facebook_messages.txt", "w") as f:
+            for msg in messages:
+                f.write(f"{msg}\n")
+        print(g+"Created default facebook_messages.txt"+g)
+    
+    reports_sent = 0
+    for idx, account in enumerate(emails, start=1):
+        e = account["email"]
+        p = account["password"]
+        
+        print(f"[{idx}/{len(emails)}] [✓] From {e}")
+        try:
+            with smtplib.SMTP("smtp.gmail.com", 587) as smtp:
+                smtp.starttls()
+                smtp.login(e, p)
+                
+                for r_idx, recipient in enumerate(platform_recipients["facebook"], start=1):
+                    body = random.choice(messages).replace("{username}", username)
+                    msg = create_email_message(e, recipient, body)
+                    smtp.send_message(msg)
+                    print(f"  [{r_idx}/{len(platform_recipients['facebook'])}] -> Sent to {recipient}")
+                    reports_sent += 1
+                    time.sleep(5)  # Delay to avoid rate limiting
+                    
+        except smtplib.SMTPAuthenticationError:
+            print(r+f"  Authentication failed for {e}"+r)
+        except Exception as e:
+            print(r+f"  Error with {e}: {e}"+r)
+    
+    print(g+f"\nCompleted! Sent {reports_sent} reports.\n"+g)
+    input("Press Enter to return to menu...")
+    work()
 
-# pdm
-#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
-#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
-#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
-#pdm.lock
-#pdm.toml
-.pdm-python
-.pdm-build/
-
-# pixi
-#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
-#pixi.lock
-#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
-#   in the .venv directory. It is recommended not to include this directory in version control.
-.pixi
-
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
-__pypackages__/
-
-# Celery stuff
-celerybeat-schedule
-celerybeat.pid
-
-# SageMath parsed files
-*.sage.py
-
-# Environments
-.env
-.envrc
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-
-# Spyder project settings
-.spyderproject
-.spyproject
-
-# Rope project settings
-.ropeproject
-
-# mkdocs documentation
-/site
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Pyre type checker
-.pyre/
-
-# pytype static type analyzer
-.pytype/
-
-# Cython debug symbols
-cython_debug/
-
-# PyCharm
-#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#  and can be added to the global gitignore or merged into this file.  For a more nuclear
-#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-#.idea/
-
-# Abstra
-# Abstra is an AI-powered process automation framework.
-# Ignore directories containing user credentials, local state, and settings.
-# Learn more at https://abstra.io/docs
-.abstra/
-
-# Visual Studio Code
-#  Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
-#  that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#  and can be added to the global gitignore or merged into this file. However, if you prefer, 
-#  you could uncomment the following to ignore the entire vscode folder
-# .vscode/
-
-# Ruff stuff:
-.ruff_cache/
-
-# PyPI configuration file
-.pypirc
-
-# Cursor
-#  Cursor is an AI-powered code editor. `.cursorignore` specifies files/directories to
-#  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
-#  refer to https://docs.cursor.com/context/ignore-files
-.cursorignore
-.cursorindexingignore
-
-# Marimo
-marimo/_static/
-marimo/_lsp/
-__marimo__/
+if __name__ == "__main__":
+    ppp()
